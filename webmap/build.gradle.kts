@@ -5,6 +5,12 @@ plugins {
     id("com.github.node-gradle.node") version("7.0.2")
 }
 
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(25))
+    }
+}
+
 tasks {
     clean {
         delete("$projectDir/dist")

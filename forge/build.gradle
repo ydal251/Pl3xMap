@@ -2,6 +2,12 @@ plugins {
     id 'net.minecraftforge.gradle' version "$forgeGradleVersion"
 }
 
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(25))
+    }
+}
+
 group = "${rootProject.group}.forge"
 version = rootProject.version
 

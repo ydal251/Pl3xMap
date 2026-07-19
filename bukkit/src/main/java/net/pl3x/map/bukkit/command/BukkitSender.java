@@ -91,7 +91,7 @@ public class BukkitSender extends Sender {
 
         @Override
         public Audience audience() {
-            return Pl3xMap.api().adventure().player(getPlayer().getUniqueId());
+            return (Audience) getPlayer();
         }
 
         @Override

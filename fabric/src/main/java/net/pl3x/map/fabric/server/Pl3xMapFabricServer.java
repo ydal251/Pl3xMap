@@ -41,7 +41,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
-import net.kyori.adventure.platform.AudienceProvider;
+import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.platform.modcommon.MinecraftServerAudiences;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
@@ -204,11 +204,19 @@ public class Pl3xMapFabricServer extends Pl3xMap implements DedicatedServerModIn
     }
 
     @Override
-    public AudienceProvider adventure() {
+    public @Nullable Audience console() {
         if (this.adventure == null) {
             throw new IllegalStateException("Tried to access Adventure without a running server!");
         }
-        return this.adventure;
+        return this.adventure.console();
+    }
+
+    @Override
+    public Audience player(UUID uuid) {
+        if (this.adventure == null) {
+            throw new IllegalStateException("Tried to access Adventure without a running server!");
+        }
+        return this.adventure.player(uuid);
     }
 
     @Override

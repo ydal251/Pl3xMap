@@ -29,7 +29,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
-import net.kyori.adventure.platform.AudienceProvider;
+import net.kyori.adventure.audience.Audience;
 import net.kyori.adventure.platform.forge.ForgeServerAudiences;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.BlockPos;
@@ -223,11 +223,19 @@ public class Pl3xMapForge extends Pl3xMap {
     }
 
     @Override
-    public @NotNull AudienceProvider adventure() {
+    public @Nullable Audience console() {
         if (this.adventure == null) {
             throw new IllegalStateException("Tried to access Adventure without a running server!");
         }
-        return this.adventure;
+        return this.adventure.console();
+    }
+
+    @Override
+    public Audience player(UUID uuid) {
+        if (this.adventure == null) {
+            throw new IllegalStateException("Tried to access Adventure without a running server!");
+        }
+        return this.adventure.player(uuid);
     }
 
     @Override

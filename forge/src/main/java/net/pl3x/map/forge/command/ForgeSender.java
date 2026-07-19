@@ -26,7 +26,6 @@ package net.pl3x.map.forge.command;
 import java.util.Objects;
 import java.util.UUID;
 import net.kyori.adventure.audience.Audience;
-import net.kyori.adventure.platform.forge.ForgeServerAudiences;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.level.ServerPlayer;
 import net.pl3x.map.core.Pl3xMap;
@@ -55,7 +54,7 @@ public class ForgeSender extends Sender {
 
     @Override
     public @NotNull Audience audience() {
-        return ((ForgeServerAudiences) Pl3xMap.api().adventure()).audience(getSender());
+        return Pl3xMap.api().console();
     }
 
     @Override
@@ -97,7 +96,7 @@ public class ForgeSender extends Sender {
 
         @Override
         public @NotNull Audience audience() {
-            return Pl3xMap.api().adventure().player(getPlayer().getUUID());
+            return Pl3xMap.api().player(getPlayer().getUUID());
         }
 
         @Override

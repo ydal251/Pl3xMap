@@ -34,8 +34,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
-import net.kyori.adventure.platform.AudienceProvider;
-import net.kyori.adventure.platform.bukkit.BukkitAudiences;
+import net.kyori.adventure.audience.Audience;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
@@ -70,7 +69,6 @@ public class Pl3xMapImpl extends Pl3xMap {
     private final RandomSource randomSource = RandomSource.createThreadSafe();
     private final JavaPlugin plugin;
 
-    private BukkitAudiences adventure;
     private Path jarPath;
     private Map<Biome, List<ConfiguredFeature<?,?>>> biomeFeatureCache = new LinkedHashMap<>();
     ArrayList<ResourceKey<ConfiguredFeature<?, ?>>> canSpawnFromBonemealList = new ArrayList<>(10);
@@ -82,7 +80,6 @@ public class Pl3xMapImpl extends Pl3xMap {
 
     @Override
     public void enable() {
-        this.adventure = BukkitAudiences.create(this.plugin);
         canSpawnFromBonemealList.add(VegetationFeatures.FLOWER_DEFAULT);
         canSpawnFromBonemealList.add(VegetationFeatures.FLOWER_FLOWER_FOREST);
         canSpawnFromBonemealList.add(VegetationFeatures.FLOWER_SWAMP);
@@ -97,10 +94,6 @@ public class Pl3xMapImpl extends Pl3xMap {
     @Override
     public void disable() {
         super.disable();
-        if (this.adventure != null) {
-            this.adventure.close();
-            this.adventure = null;
-        }
     }
 
     @Override
@@ -140,11 +133,17 @@ public class Pl3xMapImpl extends Pl3xMap {
     }
 
     @Override
-    public AudienceProvider adventure() {
-        if (this.adventure == null) {
-            throw new IllegalStateException("Tried to access Adventure without a running server!");
+    public @Nullable Audience console() {
+        return (Audience) Bukkit.getConsoleSender();
+    }
+
+    @Override
+    public Audience player(UUID uuid) {
+        org.bukkit.entity.Player player = Bukkit.getPlayer(uuid);
+        if (player != null) {
+            return (Audience) player;
         }
-        return this.adventure;
+        throw new IllegalArgumentException("Player not found: " + uuid);
     }
 
     @Override

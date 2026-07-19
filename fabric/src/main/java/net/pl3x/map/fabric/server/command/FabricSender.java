@@ -26,7 +26,6 @@ package net.pl3x.map.fabric.server.command;
 import java.util.Objects;
 import java.util.UUID;
 import net.kyori.adventure.audience.Audience;
-import net.kyori.adventure.platform.modcommon.MinecraftServerAudiences;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.server.level.ServerPlayer;
 import net.pl3x.map.core.Pl3xMap;
@@ -56,7 +55,7 @@ public class FabricSender extends Sender {
 
     @Override
     public Audience audience() {
-        return ((MinecraftServerAudiences) Pl3xMap.api().adventure()).audience(getSender());
+        return Pl3xMap.api().console();
     }
 
     @Override
@@ -98,7 +97,7 @@ public class FabricSender extends Sender {
 
         @Override
         public Audience audience() {
-            return Pl3xMap.api().adventure().player(getPlayer().getUUID());
+            return Pl3xMap.api().player(getPlayer().getUUID());
         }
 
         @Override

@@ -52,7 +52,7 @@ public abstract class Sender implements ForwardingAudience.Single {
 
     @Override
     public Audience audience() {
-        return Pl3xMap.api().adventure().console();
+        return Pl3xMap.api().console();
     }
 
     public void sendMessage(String message) {
@@ -92,7 +92,7 @@ public abstract class Sender implements ForwardingAudience.Single {
     @Override
     public abstract String toString();
 
-    public interface Player<T> {
+    public interface Player<T> extends Audience {
         T getPlayer();
 
         UUID getUUID();

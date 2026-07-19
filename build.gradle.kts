@@ -3,6 +3,12 @@ plugins {
     alias(libs.plugins.minotaur)
 }
 
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(25))
+    }
+}
+
 val buildNum = System.getenv("NEXT_BUILD_NUMBER") ?: "SNAPSHOT"
 project.version = "${libs.versions.minecraft.get()}-$buildNum"
 

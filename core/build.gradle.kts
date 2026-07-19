@@ -9,6 +9,9 @@ project.group = "net.pl3x.map.core"
 project.version = "${libs.versions.minecraft.get()}-$buildNum"
 
 java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(25))
+    }
     withJavadocJar()
     withSourcesJar()
 }
@@ -46,7 +49,6 @@ dependencies {
     }
 
     implementation(libs.bundles.adventure)
-    implementation(libs.adventurePlatformFacet)
 
     implementation(libs.caffeine)
     implementation(libs.bluenbt)

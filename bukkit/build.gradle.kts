@@ -5,6 +5,12 @@ plugins {
     alias(libs.plugins.run.paper)
 }
 
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(25))
+    }
+}
+
 val buildNum = System.getenv("NEXT_BUILD_NUMBER") ?: "SNAPSHOT"
 project.version = "${libs.versions.minecraft.get()}-$buildNum"
 project.group = "net.pl3x.map.bukkit"
@@ -28,8 +34,6 @@ dependencies {
 
     implementation(libs.cloudBrigadier)
     implementation(libs.cloudPaper)
-
-    implementation(libs.adventurePlatformBukkit)
 
     paperweight.paperDevBundle(libs.versions.bukkit)
 }
